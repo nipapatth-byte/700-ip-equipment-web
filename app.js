@@ -74,24 +74,21 @@ function applyFilters() {
 
 searchInput.addEventListener("input", applyFilters);
 
-// ---------- P4: กรองตามหมวด และนับจํา นวน ----------
-const categorySelect = document.querySelector("#category");
-const summary = document.querySelector("#summary");
+// ---------- P4: กรองตามหมวด และนับจํานวน ----------
+const categorySelect =document.querySelector("#category");
+const summary =document.querySelector("#summary");
 
 const categories = [...new Set(equipments.map((item) => item.category))];
 categories.forEach((name) => {
-  const option = document.createElement("option");
-  option.value = name;
-  option.textContent = name;
-  categorySelect.append(option);
+    const option = document.createElement("option");
+    option.value = name;
+    option.textContent = name;
+    categorySelect.append(option);
 });
 
 function updateSummary(list) {
-  const available = list.reduce(
-    (count, item) => (item.status === "available" ? count + 1 : count),
-    0,
-  );
-  summary.textContent = `ว่าง ${available} / ทั้งหมด ${list.length}`;
+    const available = list.reduce((count, item) => (item.status === "available" ? count + 1 : count), 0);
+    summary.textContent = `ว่าง ${available} / ทั้งหมด ${list.length}`;
 }
 
 categorySelect.addEventListener("change", applyFilters);
