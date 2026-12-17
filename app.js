@@ -10,7 +10,7 @@ const equipments = [
   {
     id: 3,
     name: "โปรเจกเตอร์ Epson",
-    category: "นํา เสนอ",
+    category: "นําเสนอ",
     status: "available",
   },
   { id: 4, name: "ไมโครโฟนไร้สาย", category: "เสียง", status: "available" },
