@@ -43,7 +43,12 @@ function createCard(item) {
   status.className = "status " + item.status;
   status.textContent = item.status === "available" ? "ว่าง" : "ถูกยืม";
 
-  card.append(title, category, status);
+  const button = document.createElement("button");
+  button.className = "btn";
+  button.textContent = item.status === "available" ? "ยืม" : "คืน";
+  button.addEventListener("click", () => toggleStatus(item.id));
+
+  card.append(title, category, status, button);
   return card;
 }
 
@@ -70,24 +75,54 @@ function applyFilters() {
 searchInput.addEventListener("input", applyFilters);
 
 // ---------- P4: กรองตามหมวด และนับจํา นวน ----------
-const categorySelect =document.querySelector("#category");
-const summary =document.querySelector("#summary");
+const categorySelect = document.querySelector("#category");
+const summary = document.querySelector("#summary");
 
-const categories = [...new Set(equipments.map((item) =>
-item.category))];
+const categories = [...new Set(equipments.map((item) => item.category))];
 categories.forEach((name) => {
-    const option = document.createElement("option");
-    option.value = name;
-    option.textContent = name;
-    categorySelect.append(option);
+  const option = document.createElement("option");
+  option.value = name;
+  option.textContent = name;
+  categorySelect.append(option);
 });
 
 function updateSummary(list) {
-    const available = list.reduce((count, item) => (item.status === "available" ? count + 1 : count), 0);
-    summary.textContent = `ว่าง ${available} / ทั้งหมด ${list.length}`;
+  const available = list.reduce(
+    (count, item) => (item.status === "available" ? count + 1 : count),
+    0,
+  );
+  summary.textContent = `ว่าง ${available} / ทั้งหมด ${list.length}`;
 }
 
 categorySelect.addEventListener("change", applyFilters);
 
+// ---------- P5: ยืม/คืน และ localStorage ----------
+const STORAGE_KEY = "equipment-status";
+
+function toggleStatus(id) {
+  const item = equipments.find((e) => e.id === id);
+  item.status = item.status === "available" ? "borrowed" : "available";
+  saveStatus();
+  applyFilters();
+}
+
+function saveStatus() {
+  const data = {};
+  equipments.forEach((item) => {
+    data[item.id] = item.status;
+  });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function loadStatus() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved === null) return;
+  const data = JSON.parse(saved);
+  equipments.forEach((item) => {
+    if (data[item.id]) item.status = data[item.id];
+  });
+}
+
 // ---------- เริ่มทํางาน (ส่วนนี้อยู่ท้ายไฟล์เสมอ) ----------
+loadStatus();
 applyFilters();
