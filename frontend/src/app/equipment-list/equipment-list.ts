@@ -21,10 +21,9 @@ export class EquipmentList {
 
   keyword = '';
 
-  get filtered() : Equipment[] {
+  get filtered(): Equipment[] {
     const text = this.keyword.trim().toLowerCase();
-    return this.equipments.filter((item) =>
-    item.name.toLowerCase().includes(text));
+    return this.equipments.filter((item) => item.name.toLowerCase().includes(text));
   }
 
   get availableCount(): number {
